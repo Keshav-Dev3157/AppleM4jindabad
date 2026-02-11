@@ -1,26 +1,24 @@
 "use client";
 
-import React, { Suspense } from "react";
-import { useSearchParams } from "next/navigation";
+import React from "react";
 import { motion } from "framer-motion";
-import { ArrowRight, ChevronRight } from "lucide-react";
+import WhatsAppCTA from "./WhatsAppCTA";
 
-function HeroContent() {
-    const searchParams = useSearchParams();
-    const ambassadorName = searchParams.get("ambassador") || "Keshav";
+const WHATSAPP_URL = `https://wa.me/917734984176?text=${encodeURIComponent("I want to be an Expert !!")}`;
 
+export default function Hero() {
     return (
         <section className="relative min-h-screen flex items-center justify-center pt-32 pb-20 px-6 overflow-hidden bg-white">
-            <div className="container mx-auto relative z-10 text-center">
+            <div className="container mx-auto text-center relative z-10 max-w-5xl">
                 <motion.div
-                    initial={{ opacity: 0, y: 20 }}
+                    initial={{ opacity: 0, y: -10 }}
                     animate={{ opacity: 1, y: 0 }}
-                    transition={{ duration: 0.6 }}
-                    className="inline-flex items-center space-x-2 mb-8 bg-slate-50 border border-slate-100 px-4 py-2 rounded-full"
+                    transition={{ duration: 0.5 }}
+                    className="inline-flex items-center space-x-3 px-5 py-2 bg-indigo-50 rounded-full mb-10 border border-indigo-100"
                 >
-                    <span className="w-2 h-2 rounded-full bg-cyan-500 animate-pulse" />
-                    <span className="text-sm font-bold text-slate-600">
-                        A Personal Invitation from <span className="text-blue-900">{ambassadorName}</span>
+                    <span className="w-2 h-2 rounded-full bg-indigo-500 animate-pulse" />
+                    <span className="text-sm font-medium text-slate-600">
+                        SBL Expert Program — <span className="font-semibold text-slate-900">Purvik Sharma</span>
                     </span>
                 </motion.div>
 
@@ -28,84 +26,81 @@ function HeroContent() {
                     initial={{ opacity: 0, y: 20 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ duration: 0.6, delay: 0.2 }}
-                    className="text-6xl md:text-8xl font-black mb-8 tracking-tighter leading-[1.05] text-blue-950"
+                    className="text-5xl md:text-7xl lg:text-[80px] font-bold mb-6 tracking-tight leading-[1.05] text-slate-900"
                 >
-                    Turn your profile into a
-                    <br />
-                    <span className="relative inline-block mt-2">
-                        <span className="relative z-10 text-cyan-500">CEO-level machine</span>
-                        <div className="absolute bottom-4 left-0 w-full h-4 bg-cyan-100 -z-10" />
-                    </span>
+                    Your Career,{" "}
+                    <span className="text-indigo-600">Supercharged.</span>
                 </motion.h1>
 
                 <motion.p
                     initial={{ opacity: 0, y: 20 }}
                     animate={{ opacity: 1, y: 0 }}
-                    transition={{ duration: 0.6, delay: 0.4 }}
-                    className="text-xl md:text-2xl text-slate-600 max-w-3xl mx-auto mb-16 leading-relaxed"
+                    transition={{ duration: 0.6, delay: 0.3 }}
+                    className="text-sm text-slate-600 mb-8 font-bold underline decoration-slate-300 underline-offset-4"
                 >
-                    Your LinkedIn profile is a dormant professional asset. SBL activates it for you—building
-                    you a world-class network while you earn guaranteed passive income.
+                    (Join the Expert Network That Builds Your Future)
+                </motion.p>
+
+                <motion.p
+                    initial={{ opacity: 0, y: 20 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ duration: 0.6, delay: 0.4 }}
+                    className="text-base md:text-lg text-slate-500 mb-14 max-w-2xl mx-auto leading-relaxed font-semibold"
+                >
+                    Get LinkedIn Premium for free, access 20,000+ courses, build a CEO-level network, and earn a monthly stipend — all while still in college.
                 </motion.p>
 
                 <motion.div
                     initial={{ opacity: 0, y: 20 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ duration: 0.6, delay: 0.6 }}
-                    className="flex flex-col sm:flex-row items-center justify-center gap-6"
+                    className="flex flex-col sm:flex-row items-center justify-center gap-4 mb-6"
                 >
-                    <button className="w-full sm:w-auto px-10 py-5 bg-blue-900 hover:bg-blue-950 text-white rounded-2xl font-black text-xl transition-all shadow-2xl shadow-blue-900/20 flex items-center justify-center group">
-                        Start Building Your Network &rarr;
-                    </button>
-                    <button className="w-full sm:w-auto px-10 py-5 bg-white text-blue-900 rounded-2xl font-black text-xl transition-all flex items-center justify-center border border-slate-100 hover:bg-slate-50">
-                        How it works
-                    </button>
+                    <a
+                        href={WHATSAPP_URL}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="px-8 py-3.5 bg-indigo-600 hover:bg-indigo-700 text-white rounded-lg text-sm font-bold transition-all shadow-sm hover:shadow-md"
+                    >
+                        Get Started Free →
+                    </a>
                 </motion.div>
 
-                {/* Sub-hero proof tags from screenshot 1 */}
+                <motion.p
+                    initial={{ opacity: 0 }}
+                    animate={{ opacity: 1 }}
+                    transition={{ duration: 0.6, delay: 0.8 }}
+                    className="text-xs text-slate-400 font-medium mb-0"
+                >
+                    Trusted by Experts Across India
+                </motion.p>
+
                 <motion.div
                     initial={{ opacity: 0, y: 50 }}
                     animate={{ opacity: 1, y: 0 }}
-                    transition={{ duration: 0.8, delay: 0.8 }}
-                    className="mt-32 pt-20 border-t border-slate-50 grid md:grid-cols-3 gap-12 text-left"
+                    transition={{ duration: 0.8, delay: 1.0 }}
+                    className="mt-28 pt-16 border-t border-slate-100 grid md:grid-cols-3 gap-6 text-left max-w-4xl mx-auto"
                 >
-                    <div className="space-y-4">
-                        <div className="flex items-center space-x-2 text-cyan-500 font-black uppercase tracking-widest text-xs">
-                            <span className="p-1 bg-cyan-100 rounded">⚡</span>
-                            <span>Passive Income</span>
+                    {[
+                        { emoji: "💰", label: "Monthly Stipend", value: "$5–10 / month", desc: "Guaranteed stipend for active Expert profiles." },
+                        { emoji: "📚", label: "Free Learning", value: "20,000+ Courses", desc: "Full LinkedIn Learning access — Python, Marketing, Finance & more." },
+                        { emoji: "👥", label: "CEO Network", value: "Elite Connections", desc: "CEO, CXO & Founder-level connections added to your profile." },
+                    ].map((stat, i) => (
+                        <div key={i} className="bg-white rounded-2xl p-7 border border-slate-200/60 hover:border-slate-300/60 transition-colors">
+                            <div className="flex items-center space-x-2 text-indigo-600 font-bold uppercase tracking-widest text-[10px] mb-3">
+                                <span>{stat.emoji}</span>
+                                <span>{stat.label}</span>
+                            </div>
+                            <h3 className="text-xl font-black text-slate-900 mb-1">{stat.value}</h3>
+                            <p className="text-sm text-slate-500">{stat.desc}</p>
                         </div>
-                        <h3 className="text-3xl font-black text-blue-950">$20 / month</h3>
-                        <p className="text-sm text-slate-500 font-medium">Guaranteed stipend for passive state activation.</p>
-                    </div>
-                    <div className="space-y-4">
-                        <div className="flex items-center space-x-2 text-cyan-500 font-black uppercase tracking-widest text-xs">
-                            <span className="p-1 bg-cyan-100 rounded">👥</span>
-                            <span>Network Growth</span>
-                        </div>
-                        <h3 className="text-3xl font-black text-blue-950">200+ Connections</h3>
-                        <p className="text-sm text-slate-500 font-medium">Automated growth with CEOs and CXOs in 90 days.</p>
-                    </div>
-                    <div className="space-y-4">
-                        <div className="flex items-center space-x-2 text-cyan-500 font-black uppercase tracking-widest text-xs">
-                            <span className="p-1 bg-cyan-100 rounded">🛡️</span>
-                            <span>100% Secure</span>
-                        </div>
-                        <h3 className="text-3xl font-black text-blue-950">Encrypted Vault</h3>
-                        <p className="text-sm text-slate-500 font-medium">Your credentials never leave SBL&apos;s secure infrastructure.</p>
-                    </div>
+                    ))}
                 </motion.div>
             </div>
 
-            {/* Background Decorations */}
-            <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[1000px] h-[1000px] bg-blue-50/50 rounded-full blur-[150px] -z-10" />
+            {/* Soft background blobs */}
+            <div className="absolute top-20 right-20 w-[500px] h-[500px] bg-indigo-50 rounded-full blur-[150px] opacity-20" />
+            <div className="absolute bottom-0 left-0 w-[400px] h-[400px] bg-slate-50 rounded-full blur-[120px]" />
         </section>
-    );
-}
-
-export default function Hero() {
-    return (
-        <Suspense fallback={<div className="min-h-screen" />}>
-            <HeroContent />
-        </Suspense>
     );
 }

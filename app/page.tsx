@@ -5,14 +5,13 @@ import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import Navbar from "@/components/Navbar";
 import Hero from "@/components/Hero";
-import AmbassadorTrust from "@/components/AmbassadorTrust";
 import WhatIsSBL from "@/components/WhatIsSBL";
-import StudentBenefits from "@/components/StudentBenefits";
-import AmbassadorStats from "@/components/AmbassadorStats";
+import ExpertProgram from "@/components/ExpertProgram";
+import ProofSection from "@/components/ProofSection";
 import AccountSafety from "@/components/AccountSafety";
-import EarningsCalculator from "@/components/EarningsCalculator";
 import FinalCTA from "@/components/FinalCTA";
 import Footer from "@/components/Footer";
+
 export default function Home() {
   useEffect(() => {
     if (typeof window !== "undefined") {
@@ -44,11 +43,9 @@ export default function Home() {
     <main className="relative min-h-screen bg-white text-slate-900 selection:bg-primary selection:text-white">
       <Navbar />
       <Hero />
-      <AmbassadorTrust />
       <WhatIsSBL />
-      <AmbassadorStats />
-      <StudentBenefits />
-      <EarningsCalculator />
+      <ExpertProgram />
+      <ProofSection />
       <AccountSafety />
       <FinalCTA />
       <Footer />

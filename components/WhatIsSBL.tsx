@@ -2,76 +2,63 @@
 
 import React from "react";
 import { motion } from "framer-motion";
-import { Network, Cpu, Users2 } from "lucide-react";
+import { Cpu, Users, DollarSign, Zap } from "lucide-react";
 
 const features = [
     {
-        title: "The OS for Experts",
-        description: "SBL is the Execution Operating System that turns your professional reputation into a scalable asset.",
-        icon: <Cpu className="text-accent" size={24} />,
+        title: "What we do",
+        description: "SBL transforms your LinkedIn into a professional growth engine — premium profile, elite connections, and real visibility.",
+        icon: <Cpu className="text-indigo-600" size={22} />,
     },
     {
-        title: "Built on Trust",
-        description: "Every member is verified for authority, creating a high-signal environment for CEOs and Leaders.",
-        icon: <Network className="text-blue-400" size={24} />,
+        title: "Who delivers",
+        description: "Built by Second Brain Labs — a team of engineers and growth hackers backed by real LinkedIn automation technology.",
+        icon: <Users className="text-slate-700" size={22} />,
     },
     {
-        title: "Global Synergy",
-        description: "Connect with the world's most ambitious experts to co-create, collaborate, and scale together.",
-        icon: <Users2 className="text-indigo-400" size={24} />,
+        title: "How you earn",
+        description: "Receive a fixed monthly stipend for maintaining an active, healthy profile in the ecosystem.",
+        icon: <DollarSign className="text-indigo-600" size={22} />,
+    },
+    {
+        title: "AI-powered promotions",
+        description: "Our AI handles outreach, profile optimization, and engagement — so your network grows while you sleep.",
+        icon: <Zap className="text-amber-500" size={22} />,
     },
 ];
 
 export default function WhatIsSBL() {
     return (
-        <section id="sbl" className="min-h-screen flex items-center justify-center py-24 px-6 relative bg-white">
-            <div className="container mx-auto">
-                <div className="text-center mb-24">
-                    <div className="inline-flex items-center space-x-2 text-cyan-500 font-extrabold uppercase tracking-widest text-[10px] mb-6 bg-cyan-50 px-3 py-1 rounded-full">
-                        <span>The SBL Engine</span>
-                    </div>
-                    <h2 className="text-6xl md:text-8xl font-black mb-10 tracking-tighter leading-tight text-blue-950 italic">
-                        How we activate your
-                        <br />
-                        <span className="text-cyan-500">growth.</span>
+        <section id="sbl" className="py-24 px-6 relative bg-slate-50/50">
+            <div className="container mx-auto max-w-5xl">
+                <div className="text-center mb-16">
+                    <h2 className="text-4xl md:text-5xl font-black mb-4 tracking-tight text-slate-900">
+                        What is <span className="text-indigo-600">SBL?</span>
                     </h2>
-                    <p className="text-slate-500 text-lg md:text-2xl max-w-3xl mx-auto leading-relaxed font-semibold">
-                        Our AI engine identifies and connects with target CEOs,
-                        driving growth that manual efforts can&apos;t touch.
+                    <p className="text-slate-500 text-base max-w-xl mx-auto">
+                        Everything you need to know about the platform powering your growth.
                     </p>
                 </div>
 
-                <div className="max-w-4xl mx-auto grid md:grid-cols-1 gap-10">
-                    {/* Featured card from screenshot 2 */}
-                    <motion.div
-                        initial={{ opacity: 0, scale: 0.95 }}
-                        whileInView={{ opacity: 1, scale: 1 }}
-                        viewport={{ once: true }}
-                        className="glass-card p-16 md:p-24 text-center flex flex-col items-center group relative overflow-hidden"
-                    >
-                        <div className="absolute top-0 right-0 w-64 h-64 bg-cyan-50/50 rounded-full blur-3xl -z-10 translate-x-1/2 -translate-y-1/2" />
-
-                        <div className="w-24 h-24 rounded-3xl bg-cyan-50 flex items-center justify-center mb-12 shadow-inner group-hover:scale-110 transition-transform">
-                            <Cpu className="text-cyan-500" size={48} />
-                        </div>
-                        <h3 className="text-5xl font-black mb-8 text-blue-950">12% Weekly Growth</h3>
-                        <p className="text-slate-500 leading-relaxed text-xl max-w-xl font-medium mb-12">
-                            Our AI engine identifies and connects with target
-                            CEOs, driving growth that manual efforts can&apos;t touch.
-                        </p>
-
-                        <div className="w-full pt-10 border-t border-slate-50 flex justify-between items-center text-xs font-black uppercase tracking-widest">
-                            <span className="text-slate-400">Target Metric</span>
-                            <span className="text-cyan-500">2.4K+ Connections/Year</span>
-                        </div>
-                    </motion.div>
-                </div>
-
-                <div className="mt-20 flex justify-center">
-                    <div className="inline-flex items-center space-x-3 text-[10px] font-black uppercase tracking-[0.3em] text-slate-400 bg-slate-50 px-6 py-3 rounded-full border border-slate-100">
-                        <span className="animate-bounce">🪁</span>
-                        <span>Keep scrolling to explore engine features</span>
-                    </div>
+                <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-5">
+                    {features.map((feature, index) => (
+                        <motion.div
+                            key={index}
+                            initial={{ opacity: 0, y: 20 }}
+                            whileInView={{ opacity: 1, y: 0 }}
+                            transition={{ delay: index * 0.1, duration: 0.4 }}
+                            viewport={{ once: true }}
+                            className="bg-white rounded-2xl p-7 border border-slate-200/60 hover:border-slate-300/60 transition-all group"
+                        >
+                            <div className="w-10 h-10 rounded-xl bg-slate-50 flex items-center justify-center mb-5 group-hover:scale-110 transition-transform">
+                                {feature.icon}
+                            </div>
+                            <h3 className="text-sm font-bold mb-2 text-slate-900">{feature.title}</h3>
+                            <p className="text-slate-600 leading-relaxed text-sm font-medium">
+                                {feature.description}
+                            </p>
+                        </motion.div>
+                    ))}
                 </div>
             </div>
         </section>

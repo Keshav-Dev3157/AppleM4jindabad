@@ -1,15 +1,9 @@
 import type { Metadata } from "next";
-import { Inter } from "next/font/google";
 import "./globals.css";
 
-const inter = Inter({
-  variable: "--font-inter",
-  subsets: ["latin"],
-});
-
 export const metadata: Metadata = {
-  title: "SBL Experts | Personalized Invitation",
-  description: "Join the elite network of SBL Experts. Leverage your professional authority and build a global CEO network.",
+  title: "SBL Expert Program | Purvik Sharma",
+  description: "Join the SBL Expert Program. Build a CEO-level network, get LinkedIn Premium, earn a monthly stipend, and supercharge your career.",
 };
 
 export default function RootLayout({
@@ -19,9 +13,13 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body
-        className={`${inter.variable} antialiased selection:bg-accent selection:text-white`}
-      >
+      <head>
+        <link
+          href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700,900&display=swap"
+          rel="stylesheet"
+        />
+      </head>
+      <body className="antialiased selection:bg-blue-600 selection:text-white">
         {children}
       </body>
     </html>
